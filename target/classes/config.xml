@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+	xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="htpp://www.springframework.org/schema/context"
+	xmlns:p="htpp://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+	https://www.springframework.org/schema/beans/spring-beans.xsd
+	https://www.springframework.org/schema/schema/context
+	https://www.springframework.org/schema/schema/context/spring-context.xsd">
+	<bean class="com.springcore.Student" name="Student" init-method="init" destroy-method="destroy">
+		<property name="studentId" value="1234"/>
+		<property name="studentName">
+			<value>Abhishek</value>
+		</property>
+		<property name="studentAddress" ref="address"/>
+	</bean>
+	
+	<bean class="com.springcore.Address" name="address">
+		<property name="state" value="UP"/>
+		<property name="city" value="Noida" />
+	</bean>
+	
+	<bean class="com.springcore.Calculator" name="calculator">
+		<constructor-arg  value="10" index="1"/>
+		<constructor-arg  value="20" index="0"/>
+	</bean>
+	
+	<bean class="com.springcore.Person" name="person">
+		<constructor-arg value="Abhishek"/>
+			
+		<constructor-arg value="Noida"/>
+	</bean>
+
+</beans>
