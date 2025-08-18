@@ -3,7 +3,7 @@
 	xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:context="htpp://www.springframework.org/schema/context"
-	xmlns:p="htpp://www.springframework.org/schema/p"
+	xmlns:p="http://www.springframework.org/schema/p"
 	xsi:schemaLocation="http://www.springframework.org/schema/beans
 	https://www.springframework.org/schema/beans/spring-beans.xsd
 	https://www.springframework.org/schema/schema/context
@@ -16,11 +16,8 @@
 		<property name="studentAddress" ref="address"/>
 	</bean>
 	
-	<bean class="com.springcore.Address" name="address">
-		<property name="state" value="UP"/>
-		<property name="city" value="Noida" />
-	</bean>
-	
+	<bean class="com.springcore.Address" name="address" p:state="UP" p:city="Noida"/>
+
 	<bean class="com.springcore.Calculator" name="calculator">
 		<constructor-arg  value="10" index="1"/>
 		<constructor-arg  value="20" index="0"/>
